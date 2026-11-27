@@ -21,7 +21,7 @@ HA_TOKEN = os.environ["HA_TOKEN"]
 async def main():
     scheduler = AsyncIOScheduler(timezone=ZoneInfo("Europe/Berlin"))
 
-    scheduler.add_job(send_prediction, trigger=CronTrigger(second="*/5"), id="send_prediction", max_instances=1, coalesce=True)
+    scheduler.add_job(send_prediction, trigger=CronTrigger(minute="*/5"), id="send_prediction", max_instances=1, coalesce=True)
     # scheduler.add_job(fetch_weather, trigger=CronTrigger(minute="*/15"), id="fetch_weather", max_instances=1, coalesce=True)
     scheduler.start()
 
