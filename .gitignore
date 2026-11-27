@@ -1,7 +1,7 @@
 
 .env
 homeassistant/config/
-mqtt/data/
+mqtt/
 database/data/
 ml-pipeline/data/
 ml-pipeline/models/
