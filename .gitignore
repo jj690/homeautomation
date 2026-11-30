@@ -7,3 +7,5 @@ ml-pipeline/data/
 ml-pipeline/models/
 __pycache__/
 .venv/
+unifi/config/
+unifi/db/
