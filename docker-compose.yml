@@ -59,6 +59,8 @@ services:
         command: python scheduler.py
         volumes:
             - ./python-be/ml/models:/app/ml/models
+        extra_hosts:
+          - "homeassistant:host-gateway"
         # depends_on:
         #   postgres:
         #     condition: service_healthy
