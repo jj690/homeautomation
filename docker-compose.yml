@@ -1,4 +1,18 @@
 services:
+    landing:
+        image: nginx:alpine
+        container_name: landing
+        restart: unless-stopped
+        ports:
+            - "80:80"
+        volumes:
+            - ./landing/index.html:/usr/share/nginx/html/index.html:ro
+            - ./landing/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+        depends_on:
+            - adminer
+            - shift-planner
+            - unifi
+
     homeassistant:
         image: ghcr.io/home-assistant/home-assistant:stable
         container_name: homeassistant
@@ -16,7 +30,7 @@ services:
         image: adminer
         restart: unless-stopped
         ports:
-            - "8080:8080"
+            - "8081:8080"
     postgres:
         image: postgres:17
         container_name: postgres
@@ -56,7 +70,6 @@ services:
             - .env
         environment:
             TZ: Europe/Berlin
-            STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
         command: python scheduler.py
         volumes:
             - ./python-be/ml/models:/app/ml/models
@@ -71,6 +84,46 @@ services:
         restart: unless-stopped
         environment:
             TZ: Europe/Berlin
+            STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
         command: streamlit run shift_planner.py
         ports:
             - "8501:8501"
+
+    unifi:
+        image: lscr.io/linuxserver/unifi-network-application:latest
+        container_name: unifi
+        restart: unless-stopped
+        depends_on:
+            - unifi-db
+        environment:
+            PUID: 1000
+            PGID: 1000
+            TZ: Europe/Berlin
+            MONGO_HOST: unifi-db
+            MONGO_PORT: 27017
+            MONGO_USER: unifi
+            MONGO_PASS: ${UNIFI_DB_PASSWORD}
+            MONGO_DBNAME: unifi
+            MONGO_AUTHSOURCE: admin
+        volumes:
+            - ./unifi/config:/config
+        ports:
+            - "8443:8443"
+            - "8080:8080"
+            - "3478:3478/udp"
+            - "10001:10001/udp"
+
+    unifi-db:
+        image: mongo:8.0
+        container_name: unifi-db
+        restart: unless-stopped
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: root
+            MONGO_INITDB_ROOT_PASSWORD: ${UNIFI_DB_ROOT_PASSWORD}
+            MONGO_USER: unifi
+            MONGO_PASS: ${UNIFI_DB_PASSWORD}
+            MONGO_DBNAME: unifi
+            MONGO_AUTHSOURCE: admin
+        volumes:
+            - ./unifi/db:/data/db
+            - ./unifi/init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh:ro
