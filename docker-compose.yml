@@ -1,64 +1,73 @@
 services:
-  homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:stable
-    container_name: homeassistant
-    restart: unless-stopped
-    network_mode: host
-    privileged: true
-    devices:
-      - /dev/ttyUSB0:/dev/ttyUSB0
-    environment:
-      TZ: Europe/Berlin
-    volumes:
-      - ./homeassistant/config:/config
-      - /run/dbus:/run/dbus:ro
-  adminer:
-    image: adminer
-    restart: unless-stopped
-    ports:
-      - "8080:8080"
-  postgres:
-    image: postgres:17
-    container_name: postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
-      POSTGRES_DB: ${POSTGRES_DB:-homeautomation}
-      TZ: Europe/Berlin
-    ports:
-      # - "127.0.0.1:5432:5432" # only allow local connections
-      - "5432:5432"
-    volumes:
-      - ./postgres/data:/var/lib/postgresql/data
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-homeautomation}" ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+    homeassistant:
+        image: ghcr.io/home-assistant/home-assistant:stable
+        container_name: homeassistant
+        restart: unless-stopped
+        network_mode: host
+        privileged: true
+        devices:
+            - /dev/ttyUSB0:/dev/ttyUSB0
+        environment:
+            TZ: Europe/Berlin
+        volumes:
+            - ./homeassistant/config:/config
+            - /run/dbus:/run/dbus:ro
+    adminer:
+        image: adminer
+        restart: unless-stopped
+        ports:
+            - "8080:8080"
+    postgres:
+        image: postgres:17
+        container_name: postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: ${POSTGRES_USER:-admin}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+            POSTGRES_DB: ${POSTGRES_DB:-homeautomation}
+            TZ: Europe/Berlin
+        ports:
+            # - "127.0.0.1:5432:5432" # only allow local connections
+            - "5432:5432"
+        volumes:
+            - ./postgres/data:/var/lib/postgresql/data
+        healthcheck:
+            test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-homeautomation}" ]
+            interval: 10s
+            timeout: 5s
+            retries: 5
 
-  # ha-listener:
-  #   build: ./python-be
-  #   container_name: ha-listener
-  #   restart: unless-stopped
-  #   env_file:
-  #     - .env
-  #   command: python listener.py
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
+    # ha-listener:
+    #   build: ./python-be
+    #   container_name: ha-listener
+    #   restart: unless-stopped
+    #   env_file:
+    #     - .env
+    #   command: python listener.py
+    #   depends_on:
+    #     postgres:
+    #       condition: service_healthy
 
-  ml-worker:
-    build: ./python-be
-    container_name: ml-worker
-    restart: unless-stopped
-    env_file:
-      - .env
-    environment:
-      TZ: Europe/Berlin
-    command: python scheduler.py
-    volumes:
-      - ./python-be/ml/models:/app/ml/models
-    # depends_on:
-    #   postgres:
-    #     condition: service_healthy
+    ml-worker:
+        build: ./python-be
+        container_name: ml-worker
+        restart: unless-stopped
+        env_file:
+            - .env
+        environment:
+            TZ: Europe/Berlin
+        command: python scheduler.py
+        volumes:
+            - ./python-be/ml/models:/app/ml/models
+        # depends_on:
+        #   postgres:
+        #     condition: service_healthy
+    shift-planner:
+        build: ./shift-planner
+        container_name: shift-planner
+        restart: unless-stopped
+        environment:
+            TZ: Europe/Berlin
+        command: streamlit run shift_planner.py
+        ports:
+            - "8501:8501"

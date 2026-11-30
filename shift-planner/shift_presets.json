@@ -1,0 +1,17 @@
+{
+    "presets": {
+        "nur_tagschicht_werktags": {
+            "name": "Nur Tagschicht (Werktags)",
+            "description": "Tagschicht von Mo-Fr, frei am Wochenende; das Muster beginnt am Montag",
+            "alignment": "weekday",
+            "period": 7,
+            "pattern": ["Tagschicht", "Tagschicht", "Tagschicht", "Tagschicht", "Tagschicht", "Frei", "Frei"]
+        },
+        "2_2_3_zyklus": {
+            "name": "2-2-3 Zyklus",
+            "description": "2 Tage Frühschicht, 2 Tage Spätschicht, 2 Tage Nachtschicht (wiederholt sich), 2 Tage frei",
+            "period": 8,
+            "pattern": ["Frühschicht", "Frühschicht", "Spätschicht", "Spätschicht", "Nachtschicht", "Nachtschicht", "Frei", "Frei"]
+        }
+    }
+}

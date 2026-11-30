@@ -1,0 +1,21 @@
+{
+    "Frühschicht": {
+        "start": "06:00",
+        "stop": "14:00"
+    },
+    "Spätschicht": {
+        "start": "14:00",
+        "stop": "22:00"
+    },
+    "Nachtschicht": {
+        "start": "22:00",
+        "stop": "06:00"
+    },
+    "Tagschicht": {
+        "start": "07:00",
+        "stop": "15:00"
+    },
+    "Springer": null,
+    "Frei": null,
+    "Urlaub": null
+}
