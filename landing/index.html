@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Automation Dashboard</title>
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -20,36 +21,36 @@
             justify-content: center;
             padding: 20px;
         }
-        
+
         .container {
             max-width: 1000px;
             width: 100%;
         }
-        
+
         .header {
             text-align: center;
             margin-bottom: 50px;
             color: white;
         }
-        
+
         .header h1 {
             font-size: 3em;
             margin-bottom: 10px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
-        
+
         .header p {
             font-size: 1.2em;
             opacity: 0.9;
         }
-        
+
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 25px;
             margin-bottom: 40px;
         }
-        
+
         .service-card {
             background: white;
             border-radius: 12px;
@@ -63,30 +64,30 @@
             align-items: center;
             text-align: center;
         }
-        
+
         .service-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 15px 40px rgba(0,0,0,0.4);
         }
-        
+
         .service-icon {
             font-size: 3em;
             margin-bottom: 15px;
         }
-        
+
         .service-card h2 {
             font-size: 1.5em;
             margin-bottom: 10px;
             color: #333;
         }
-        
+
         .service-card p {
             color: #666;
             font-size: 0.95em;
             margin-bottom: 15px;
             flex-grow: 1;
         }
-        
+
         .service-link {
             display: inline-block;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -98,69 +99,91 @@
             transition: opacity 0.3s ease;
             font-size: 0.9em;
         }
-        
+
         .service-link:hover {
             opacity: 0.9;
         }
-        
+
         .footer {
             text-align: center;
             color: white;
             opacity: 0.8;
             font-size: 0.9em;
         }
-        
+
         @media (max-width: 768px) {
             .header h1 {
                 font-size: 2em;
             }
-            
+
             .services-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
+
         <div class="header">
             <h1>🏠 Home Automation</h1>
             <p>Access your services</p>
         </div>
-        
+
         <div class="services-grid">
-            <a href="http://localhost:8123" class="service-card">
+
+            <!-- Home Assistant -->
+            <a data-port="8123" class="service-card">
                 <div class="service-icon">🏡</div>
                 <h2>Home Assistant</h2>
                 <p>Smart home automation and control</p>
                 <span class="service-link">Open</span>
             </a>
-            
-            <a href="http://localhost:8081" class="service-card">
+
+            <!-- Adminer -->
+            <a data-port="8081" class="service-card">
                 <div class="service-icon">📊</div>
                 <h2>Adminer</h2>
                 <p>Database management interface</p>
                 <span class="service-link">Open</span>
             </a>
-            
-            <a href="http://localhost:8501" class="service-card">
+
+            <!-- Shift Planner -->
+            <a data-port="8501" class="service-card">
                 <div class="service-icon">📅</div>
                 <h2>Shift Planner</h2>
                 <p>Shift planning and scheduling</p>
                 <span class="service-link">Open</span>
             </a>
-            
-            <a href="https://localhost:8443" class="service-card">
+
+            <!-- UniFi Network -->
+            <a data-port="8443" data-protocol="https" class="service-card">
                 <div class="service-icon">📡</div>
-                <h2>Unifi Network</h2>
+                <h2>UniFi Network</h2>
                 <p>Network management and monitoring</p>
                 <span class="service-link">Open</span>
             </a>
+
         </div>
-        
+
         <div class="footer">
             <p>Home Automation System Dashboard</p>
         </div>
+
     </div>
+
+    <script>
+        // Use the hostname of the current dashboard.
+        const hostname = window.location.hostname;
+
+        // Generate service URLs dynamically.
+        document.querySelectorAll("a[data-port]").forEach(link => {
+            const protocol = link.dataset.protocol || "http";
+            const port = link.dataset.port;
+
+            link.href = `${protocol}://${hostname}:${port}`;
+        });
+    </script>
 </body>
 </html>
