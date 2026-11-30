@@ -56,6 +56,7 @@ services:
             - .env
         environment:
             TZ: Europe/Berlin
+            STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
         command: python scheduler.py
         volumes:
             - ./python-be/ml/models:/app/ml/models
